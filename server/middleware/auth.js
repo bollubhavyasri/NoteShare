@@ -1,3 +1,4 @@
+
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 
@@ -12,7 +13,8 @@ export async function requireAuth(req, _res, next) {
       throw error;
     }
 
-    const payload = jwt.verify(token, process.env.JWT_SECRET || 'dev-secret-change-me');
+    // Verify token using the JWT_SECRET from environment variables
+    const payload = jwt.verify(token, process.env.JWT_SECRET);
     const user = await User.findById(payload.userId);
 
     if (!user) {

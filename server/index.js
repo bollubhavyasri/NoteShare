@@ -1,4 +1,5 @@
-import 'dotenv/config';
+
+import dotenv from 'dotenv';
 import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
@@ -6,6 +7,17 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import authRoutes from './routes/auth.js';
 import noteRoutes from './routes/notes.js';
+
+// Explicitly load .env from the project root
+dotenv.config({ path: path.resolve(process.cwd(), '.env') });
+
+// Validate JWT_SECRET before starting the server
+if (!process.env.JWT_SECRET || !process.env.JWT_SECRET.trim()) {
+  console.error(
+    'JWT_SECRET environment variable is required. Please configure it in your .env file.'
+  );
+  process.exit(1);
+}
 
 const app = express();
 const port = process.env.PORT || 5000;

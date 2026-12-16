@@ -1,3 +1,4 @@
+
 import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
@@ -7,7 +8,7 @@ import { requireAuth } from '../middleware/auth.js';
 const router = express.Router();
 
 function createToken(user) {
-  return jwt.sign({ userId: user._id }, process.env.JWT_SECRET || 'dev-secret-change-me', {
+  return jwt.sign({ userId: user._id }, process.env.JWT_SECRET, {
     expiresIn: '7d'
   });
 }
