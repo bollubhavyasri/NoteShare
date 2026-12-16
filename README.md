@@ -1,17 +1,21 @@
 # NoteShare – Collaborative Notes Sharing Application
 
-NoteShare is a MERN stack web application that allows users to create, manage, and securely share notes with other registered users. It supports collaborative note editing, view-only sharing, image uploads, and edit history.
+NoteShare is a MERN stack web application that allows users to create, manage, edit, and securely share notes with other registered users. It provides a collaborative environment where users can share notes with view-only or editing permissions, maintain edit history, and upload images to their notes.
 
-The application provides a simple interface for managing personal notes and collaborating with other users through controlled sharing permissions.
+## 1. Project Overview
 
-## 1. Features
+NoteShare is designed to make personal note management and collaboration simple and efficient. Users can register, log in, create notes, update or delete their own notes, and share notes with other users.
+
+The application uses MongoDB for data storage, Express.js and Node.js for backend services, and React for the frontend interface.
+
+## 2. Features
 
 ### User Authentication
 - User registration and login.
-- Secure password hashing using bcrypt.
+- Password hashing using bcryptjs.
 - JWT-based authentication.
 - Protected backend routes.
-- Session persistence using browser local storage.
+- Persistent user session.
 
 ### Note Management
 - Create new notes.
@@ -19,61 +23,73 @@ The application provides a simple interface for managing personal notes and coll
 - Edit existing notes.
 - Delete notes.
 - Upload images to notes.
-- Maintain note edit history.
 
 ### Note Sharing
 - Share notes with registered users using their email addresses.
-- Provide view-only or editing permissions.
+- Share notes with view-only permission.
+- Grant editing permission to selected users.
 - View notes shared by other users.
-- Restrict editing based on sharing permissions.
+- Maintain edit history for notes.
 
-## 2. Technology Stack
+### User Interface
+- Separate My Notes and Shared Notes sections.
+- Simple and user-friendly interface.
+- Permission indicators for shared notes.
 
-| Component | Technologies |
+## 3. Technology Stack
+
+| Component | Technology |
 |---|---|
-| Frontend | React, Vite, CSS |
-| Backend | Node.js, Express.js |
-| Database | MongoDB, Mongoose |
-| Authentication | JWT, bcryptjs |
-| File Upload | Multer |
+| Frontend | React.js |
+| Frontend build tool | Vite |
+| Styling | CSS |
+| Backend | Node.js |
+| Backend framework | Express.js |
+| Database | MongoDB |
+| ODM | Mongoose |
+| Authentication | JSON Web Token (JWT) |
+| Password security | bcryptjs |
+| File uploads | Multer |
 | Icons | Lucide React |
-| Development Tools | VS Code, CodeZero |
-| Version Control | Git, GitHub |
+| AI development assistance | CodeZero AI IDE |
+| Version control | Git and GitHub |
 
-## 3. Application Architecture
+## 4. System Architecture
 
-The application follows a client-server architecture.
+NoteShare follows a client-server architecture.
 
 ```text
              USER
                |
                v
        REACT FRONTEND
-         (Vite)
+         (Vite + CSS)
                |
                | HTTP Requests
                | JWT Authentication
                v
        EXPRESS BACKEND
+          (Node.js)
                |
-       -------------------
-       |        |        |
-       v        v        v
-   AUTH API  NOTES API  UPLOAD API
-       |        |        |
-       -------------------
+       +-------+--------+
+       |       |        |
+       v       v        v
+ Authentication Notes  Image
+   Routes      Routes Uploads
+       |       |        |
+       +-------+--------+
                |
                v
-         MONGODB
-          DATABASE
+          MONGODB
+        (Mongoose)
                |
-       ----------------
-       |              |
-       v              v
-    USERS           NOTES
+               v
+       Stored User Data,
+       Notes and Sharing
+       Information
 ```
 
-## 4. Project Structure
+## 5. Project Structure
 
 ```text
 note-share-app/
@@ -98,24 +114,34 @@ note-share-app/
 │   ├── uploads/
 │   └── seed.js
 │
+├── docs/
+│   └── screenshots/
+│       ├── 01-landing-page.png
+│       ├── 02-login-page.png
+│       ├── 03-signup-page.png
+│       ├── 04-dashboard.png
+│       ├── 05-my-notes.png
+│       ├── 06-shared-notes.png
+│       ├── 07-note-sharing-edit-history.png
+│       ├── 08-note-dashboard.png
+│       └── 09-createnote.png
+│
 ├── index.html
 ├── package.json
-├── .env
 ├── .env.example
 ├── .gitignore
 └── README.md
 ```
 
-## 5. Installation and Setup
+## 6. Installation and Setup
 
 ### Prerequisites
 
 Install the following before running the project:
 
 - Node.js and npm
-- MongoDB local installation or MongoDB Atlas account
+- MongoDB Atlas account or local MongoDB installation
 - Git
-- Visual Studio Code
 
 ### Step 1: Clone the Repository
 
@@ -151,223 +177,232 @@ JWT_SECRET=replace-with-your-own-secure-random-secret
 VITE_API_URL=http://localhost:5000/api
 ```
 
-**MongoDB configuration:**
+For MongoDB Atlas, replace the local MongoDB connection string with your own Atlas connection string.
 
-- For local MongoDB, use the connection string shown above.
-- For MongoDB Atlas, replace `MONGO_URI` with your own Atlas connection string.
-- Replace the JWT secret with a strong, randomly generated value.
-- Never upload your actual `.env` file or credentials to GitHub.
+**Important:** Generate your own strong JWT secret. Never upload your `.env` file, database credentials, or secret keys to GitHub.
 
-The `.env.example` file is provided as a configuration template.
+The `.env.example` file is provided as a template.
 
 ### Step 4: Run the Application
 
-Start both frontend and backend:
+Start both frontend and backend using:
 
 ```bash
 npm run dev
 ```
 
-The application runs at:
+The frontend will be available at:
 
-| Service | URL |
-|---|---|
-| React Frontend | http://localhost:5173 |
-| Express Backend | http://localhost:5000 |
-| Backend Health Check | http://localhost:5000/api/health |
+```text
+http://localhost:5173
+```
 
-Open the frontend URL in your browser.
+The backend will run at:
 
-### Alternative: Run Separately
+```text
+http://localhost:5000
+```
 
-Start the backend:
+### Alternative Commands
+
+Run the backend separately:
 
 ```bash
 npm run server
 ```
 
-Start the frontend in another terminal:
+Run the frontend separately:
 
 ```bash
 npm run client
 ```
 
-## 6. Available Scripts
+## 7. Backend API Endpoints
 
-| Command | Description |
-|---|---|
-| `npm install` | Installs dependencies |
-| `npm run dev` | Starts frontend and backend |
-| `npm run server` | Starts backend server |
-| `npm run client` | Starts React frontend |
-| `npm run build` | Creates production frontend build |
-| `npm start` | Starts backend server |
-| `npm run seed` | Runs the database seed script |
+The backend provides REST API endpoints for authentication and note management.
 
-## 7. API Endpoints
+Base URL:
 
-### Authentication APIs
+```text
+http://localhost:5000/api
+```
+
+### Authentication Routes
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/auth/signup` | Register a new user |
-| POST | `/api/auth/login` | Authenticate a user |
-| GET | `/api/auth/me` | Retrieve current user |
+| POST | `/signup` | Register a new user |
+| POST | `/login` | Authenticate a user |
+| GET | `/me` | Retrieve current user information |
 
-### Notes APIs
+### Notes Routes
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/notes` | Retrieve accessible notes |
-| POST | `/api/notes` | Create a note |
-| PUT | `/api/notes/:id` | Update a note |
-| POST | `/api/notes/:id/image` | Upload an image |
-| POST | `/api/notes/:id/share` | Share a note |
-| DELETE | `/api/notes/:id` | Delete a note |
+| GET | `/` | Retrieve accessible notes |
+| POST | `/` | Create a new note |
+| PUT | `/:id` | Update a note |
+| POST | `/:id/image` | Upload an image |
+| POST | `/:id/share` | Share a note with another user |
+| DELETE | `/:id` | Delete a note |
 
-Protected endpoints require JWT authentication.
+Protected routes require JWT authentication.
 
-## 8. Database Models
-
-### User Model
-
-Stores registered user information:
-
-- Username
-- Email
-- Password hash
-
-Passwords are hashed using bcryptjs before being stored.
-
-### Note Model
-
-Stores note-related information:
-
-- Title
-- Content
-- Image
-- Owner information
-- Shared users and their permissions
-- Edit history
-- Creation and update timestamps
-
-MongoDB stores the application data using Mongoose schemas.
-
-## 9. Image Upload
+## 8. Image Upload
 
 NoteShare supports image uploads for notes using Multer.
 
-Current upload restrictions:
+Current upload configuration:
 
 - Maximum file size: 5 MB.
 - Supported image types: JPEG, JPG, PNG, and GIF.
 - Uploaded files are stored in the backend uploads directory.
+- Images are displayed within the corresponding notes.
 
-## 10. Manual Testing and Verification
+## 9. Application Screenshots
 
-The following application functionalities were manually tested:
+The following screenshots demonstrate the application's interface and major features.
+
+### 9.1 Landing Page
+
+![Landing Page](docs/screenshots/01-landing-page.png)
+
+### 9.2 Login Page
+
+![Login Page](docs/screenshots/02-login-page.png)
+
+### 9.3 Signup Page
+
+![Signup Page](docs/screenshots/03-signup-page.png)
+
+### 9.4 Dashboard
+
+![Dashboard](docs/screenshots/04-dashboard.png)
+
+### 9.5 My Notes
+
+![My Notes](docs/screenshots/05-my-notes.png)
+
+### 9.6 Shared Notes
+
+![Shared Notes](docs/screenshots/06-shared-notes.png)
+
+### 9.7 Note Sharing and Edit History
+
+![Note Sharing and Edit History](docs/screenshots/07-note-sharing-edit-history.png)
+
+### 9.8 Note Dashboard
+
+![Note Dashboard](docs/screenshots/08-note-dashboard.png)
+
+### 9.9 Create Note
+
+![Create Note](docs/screenshots/09-createnote.png)
+
+## 10. Testing and Verification
+
+The following functionality was manually tested during development.
 
 | Test Case | Result |
 |---|---|
 | User registration | Passed |
 | User login | Passed |
-| Dashboard loading | Passed |
+| Dashboard access | Passed |
 | Create a note | Passed |
 | Edit a note | Passed |
 | Delete a note | Passed |
 | Share a note with another user | Passed |
 | View-only sharing permission | Passed |
-| Editing permission for shared users | Passed |
+| Can Edit sharing permission | Passed |
+| Shared Notes visibility | Passed |
 | Edit history | Passed |
 | Image upload and display | Passed |
 | Backend health endpoint | Passed |
 | Production frontend build | Passed |
 
-Testing was performed manually through the application interface and terminal. No automated test suite is currently included.
+### Backend Health Check
 
-## 11. CodeZero AI Development Experience
+The backend health endpoint can be accessed at:
 
-CodeZero AI IDE, a VS Code extension by Frigga Labs, was used during development to review the application, identify potential issues, and improve understanding of the codebase.
+```text
+http://localhost:5000/api/health
+```
 
-### Activity 1: Application Architecture and Security Review
+Expected response:
 
-**Objective:** Understand the overall MERN application architecture and identify potential security concerns.
+```json
+{
+  "ok": true,
+  "service": "NoteShare API"
+}
+```
 
-**How CodeZero helped:**
-- Inspected frontend and backend project structure.
-- Reviewed authentication and API communication.
-- Examined MongoDB models and Express routes.
-- Identified potential security considerations in authentication, CORS, file uploads, and session handling.
+### Production Build
 
-**Outcome:** Gained a better understanding of the application architecture and identified areas requiring security attention.
-
-### Activity 2: JWT Authentication and Configuration Review
-
-**Objective:** Review JWT authentication and environment variable configuration.
-
-**Files inspected:**
-- `server/routes/auth.js`
-- `server/middleware/auth.js`
-- `server/index.js`
-- `.env.example`
-
-**How CodeZero helped:**
-- Identified an insecure fallback JWT secret.
-- Reviewed token generation and verification.
-- Examined environment variable usage.
-- Suggested using a properly configured secret.
-
-**Outcome:** The JWT fallback configuration was manually corrected, and the authentication configuration was reviewed independently.
-
-### Activity 3: React Frontend Functionality and Usability Review
-
-**Objective:** Review the React frontend for potential bugs, API integration issues, error handling, form validation, and usability improvements.
-
-**File inspected:** `src/main.jsx`
-
-**How CodeZero helped:**
-- Reviewed frontend API request handling and suggested clearer network and server error messages.
-- Identified opportunities for loading indicators during note loading, saving, and image uploads.
-- Suggested improving authentication session restoration feedback.
-- Recommended additional username, email, and password validation.
-- Suggested clearer image upload restrictions and sharing information.
-- Recommended improvements to edit history formatting and permission indicators.
-
-**Outcome:** CodeZero provided recommendations without modifying project files. The findings were reviewed as suggestions for possible future improvements.
-
-## 12. Limitations and Future Enhancements
-
-The following improvements can be considered in future versions:
-
-- Automated frontend and backend testing.
-- Stronger email and input validation.
-- Improved API error handling and user feedback.
-- Better loading indicators for asynchronous operations.
-- File content verification in addition to MIME-type checks.
-- API rate limiting.
-- Pagination for large note collections.
-- Password reset functionality.
-- Improved sharing management interface.
-- Production deployment and cloud-based image storage.
-
-## 13. Production Build
-
-To generate an optimized production frontend build, run:
+To generate the frontend production build, run:
 
 ```bash
 npm run build
 ```
 
-The generated frontend files are stored in the `dist` directory.
+The generated production files are stored in the `dist` directory.
+
+*Testing note: The above results are based on manual functional testing and the production build. An automated test suite is not currently included.*
+
+## 11. CodeZero AI Development Experience
+
+CodeZero AI IDE was used as an AI-assisted development tool during the development and review of NoteShare.
+
+The following activities were performed:
+
+### Activity 1: Project Architecture and Security Review
+
+- Used CodeZero to inspect the existing project structure.
+- Reviewed frontend, backend, database models, routes, and authentication flow.
+- Identified potential security concerns and architectural improvements.
+- Used the findings to understand the application structure and identify areas requiring attention.
+
+### Activity 2: Authentication and JWT Security Review
+
+- Asked CodeZero to review authentication routes and JWT middleware.
+- Examined token generation and verification.
+- Identified the use of an insecure fallback JWT secret.
+- Applied authentication configuration improvements manually.
+- Independently checked the relevant configuration and authentication files.
+
+### Activity 3: Frontend Functionality and Usability Review
+
+- Asked CodeZero to inspect the React frontend.
+- Reviewed API request handling, authentication flow, note creation, editing, sharing, and image uploads.
+- Received suggestions concerning loading indicators, error handling, form validation, and user interface improvements.
+- Reviewed the suggestions and used them to understand possible future improvements.
+
+**AI usage approach:** CodeZero was used for code inspection, analysis, and recommendations. Changes were reviewed and applied manually rather than assuming AI-generated suggestions were automatically correct.
+
+## 12. Limitations and Future Enhancements
+
+Although the application implements its main note-management and sharing features, the following improvements can be considered in future versions:
+
+- Add automated unit and integration tests.
+- Improve frontend loading indicators and error messages.
+- Add stronger email and form validation.
+- Add request rate limiting.
+- Improve uploaded file content validation.
+- Add pagination for large collections of notes.
+- Implement password reset functionality.
+- Improve file storage for production deployment.
+- Add more detailed sharing management options.
+
+## 13. Conclusion
+
+NoteShare demonstrates a collaborative note-sharing application developed using the MERN stack.
+
+It combines user authentication, note management, image uploads, sharing permissions, and edit history in a single application. The project also provided practical experience with REST APIs, MongoDB integration, JWT authentication, Git/GitHub, and AI-assisted development using CodeZero.
 
 ## 14. GitHub Repository
 
-**Repository:** https://github.com/bollubhavyasri/NoteShare
-
-## 15. Developer
-
-**Developed by:** Bollu Bhavya Sri
-
 **Project:** NoteShare – Collaborative Notes Sharing Application
 
-**Domain:** Full Stack Web Development (MERN Stack)
+**GitHub:** https://github.com/bollubhavyasri/NoteShare
+
+**Developer:** Bhavya Sri
